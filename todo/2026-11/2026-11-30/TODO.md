@@ -16,12 +16,12 @@
 
 ### ✅ 验收对齐
 
-- [ ] `schemas.py`：`Plan` / `PlanStep` / `Decision` / `Observation` / `AgentEvent` / `AgentState`
-- [ ] `steps.py`：`plan_step` / `choose_action` / `decide_step` / `final_answer`（纯异步函数，不持有状态，W11 节点直接复用）
-- [ ] `loop_v0.run_events()`：异步生成器，逐个 yield `AgentEvent`
-- [ ] 4 个停止条件：`finish` 决策、`max_steps=8`、token 预算、重复调用检测；另有 `max_replans=2`
-- [ ] 单测 4 个停止条件全绿（不调真实 LLM）
-- [ ] CLI 跑 3 个任务，trace 贴进产出记录；已 push
+- [✅] `schemas.py`：`Plan` / `PlanStep` / `Decision` / `Observation` / `AgentEvent` / `AgentState`
+- [✅] `steps.py`：`plan_step` / `choose_action` / `decide_step` / `final_answer`（纯异步函数，不持有状态，W11 节点直接复用）
+- [✅] `loop_v0.run_events()`：异步生成器，逐个 yield `AgentEvent`
+- [✅] 4 个停止条件：`finish` 决策、`max_steps=8`、token 预算、重复调用检测；另有 `max_replans=2`
+- [✅] 单测 4 个停止条件全绿（不调真实 LLM）
+- [✅] CLI 跑 3 个任务，trace 贴进产出记录；已 push
 
 ### ⏱ 时间块
 
