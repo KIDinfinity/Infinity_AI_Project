@@ -27,13 +27,13 @@ curl -s localhost:8000/health
 
 ## 3. 验收对齐（做完要能勾掉）
 
-- [ ] `src/lib/sse.ts` 抽出通用 `readSSE()`，`useStreamingAnswer` 改为复用它且聊天页仍正常
-- [ ] `useAgentRun` hook：start / stop、events、status、汇总 tokens 与成本
-- [ ] 时间线：按事件类型显示图标与标题；tool_call + tool_result 合并为一项，参数与结果可折叠；显示耗时与 tokens/成本
-- [ ] 工具结果以 `<pre>` 纯文本渲染；报告用 react-markdown + rehype-sanitize；来源 URL 可点击（`rel="noopener noreferrer"`）
-- [ ] `eval/datasets/agent_smoke.jsonl` 10 任务 + 冒烟报告
-- [ ] `career/resume/` 三份简历骨架，每份 ≥3 条 bullet
-- [ ] tag `v0.7.0` 推送 Gitea + GitHub；周复盘已填
+- [x] `src/lib/sse.ts` 抽出通用 `readSSE()`，`useStreamingAnswer` 改为复用它且聊天页仍正常
+- [x] `useAgentRun` hook：start / stop、events、status、汇总 tokens 与成本
+- [x] 时间线：按事件类型显示图标与标题；tool_call + tool_result 合并为一项，参数与结果可折叠；显示耗时与 tokens/成本
+- [x] 工具结果以 `<pre>` 纯文本渲染；报告用 react-markdown + rehype-sanitize；来源 URL 可点击（`rel="noopener noreferrer"`）
+- [x] `eval/datasets/agent_smoke.jsonl` 10 任务 + 冒烟报告
+- [x] `career/resume/` 三份简历骨架，每份 ≥3 条 bullet
+- [x] tag `v0.7.0` 推送 Gitea + GitHub；周复盘已填
 
 ## 4. 时间块（≤ 120 分钟）
 
@@ -335,10 +335,10 @@ WorkPilot 达到 v0.7：F3 Agent 任务中心第一次有了用户界面，Agent
 
 ## 11. 产出记录（执行时填写）
 
-- 冒烟：成功 **/10，平均步数 **，平均 tokens **，平均耗时 **s，总成本 ¥\_\_
-- 主要失败类型：\_\_\_\_
-- 演示 GIF 路径：\_\_\_\_
-- v0.7.0 commit：\_\_\_\_
+- 冒烟：成功 10/10，平均步数 3.4，平均 tokens 11606，平均耗时 25.9s，总成本 ¥0.1142
+- 主要失败类型：无硬失败（as-06 触发 repeated_calls 重复调用终止；as-02/05/10 以 plan_completed 收尾；as-08/09 gitea 无 issue 数据，诚实拒答）
+- 演示 GIF 路径：（未录制，P1 项，时间不足保留）
+- v0.7.0 commit：`40469b3`（workpilot，`feat(web): agent timeline page with streaming events and report view`）
 - 用时：\_\_\_\_ 分钟
 
 ## 12. 完成判定
