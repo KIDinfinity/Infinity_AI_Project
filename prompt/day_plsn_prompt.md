@@ -1,7 +1,7 @@
 planPath = /Users/infinity/Documents/a_future/plan/plan_ai/phase_02/week_10/day39_20261202/PLAN.md
 
 这个promp中的执行步骤各个step执行一下，要求最后总结告诉我都做了什么输出文档在这个PLAN文件同级，文件名为 SUMMARY 。
-1.可以帮我提交代码（如果step中有commit msg的直接用就好，注意 a_future和workpilot都push一下当前分支就可以），commit message就是 "day${a} ${b}",其中a就是第几天比如plan/plan_ai/phase_02/week_10/day38_20261201/PLAN.md就是第38天，如果没有找到就直接去掉dayxx，b就是提交的东西简单很短句介绍下
+1.可以帮我提交代码（如果step中有commit msg的直接用就好，注意 a_future和workpilot都push一下当前分支就可以,workpilot最好也推送远程github分支），commit message就是 "day${a} ${b}",其中a就是第几天比如plan/plan_ai/phase_02/week_10/day38_20261201/PLAN.md就是第38天，如果没有找到就直接去掉dayxx，b就是提交的东西简单很短句介绍下
 2.验收对其那里需要给我详细的怎样执行的验收，比如给我完成的curl命令，让我在终端可以看到正确结果，不能只给我命令的一部分，严格按照"验收对齐"部份一条一条对应。
 （每一条执行哪些命令来验收，要完整的命令，在任何目录下执行都可以的拿到expect效果的命令）
 
