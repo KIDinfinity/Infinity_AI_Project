@@ -34,9 +34,9 @@
 
 | Day   | 日期  | Task                                  | 当日 P0 产出                                                                        | 模块      | 状态 |
 | ----- | ----- | ------------------------------------- | ----------------------------------------------------------------------------------- | --------- | ---- |
-| Day40 | 12-07 | Task 1：LangGraph 迁移                | `app/agent/state.py` `graph.py` `nodes.py` + `docs/agent-graph.md` + v0/v1 对齐测试 | M7.2      | TODO |
-| Day41 | 12-08 | Task 2：重试 / 降级 / checkpoint      | RetryPolicy + Gateway fallback + AsyncSqliteSaver + 恢复演示 + 故障注入测试         | M7.2 M1.2 | TODO |
-| Day42 | 12-09 | Task 3：v0 vs v1 对比 + ADR + JD 追踪 | 对比报告 + ADR-0006 + `AGENT_VERSION` 开关 + JD 第 2 轮                             | M7 M13.1  | TODO |
+| Day40 | 12-07 | Task 1：LangGraph 迁移                | `app/agent/state.py` `graph.py` `nodes.py` + `docs/agent-graph.md` + v0/v1 对齐测试 | M7.2      | DONE |
+| Day41 | 12-08 | Task 2：重试 / 降级 / checkpoint      | RetryPolicy + Gateway fallback + AsyncSqliteSaver + 恢复演示 + 故障注入测试         | M7.2 M1.2 | DONE |
+| Day42 | 12-09 | Task 3：v0 vs v1 对比 + ADR + JD 追踪 | 对比报告 + ADR-0006 + `AGENT_VERSION` 开关 + JD 第 2 轮                             | M7 M13.1  | DONE（JD 第 2 轮暂缓，待猎聘数据） |
 
 ## 6. 本周必须留下的资产
 
@@ -61,21 +61,21 @@
 
 ## 7. 本周验收标准
 
-- [ ] PASS / FAIL：图结构为 plan → act → tools → decide，条件边 continue→act / replan→plan / finish→synthesize → END；Mermaid 图已生成
-- [ ] PASS / FAIL：v0/v1 对齐测试（假 LLM，3 个任务）工具调用序列一致
-- [ ] PASS / FAIL：节点 RetryPolicy 生效（单测：第 1 次抛瞬时错误，第 2 次成功）
-- [ ] PASS / FAIL：主 provider 500 → 备用 provider 成功（respx 单测）；全部失败 → run 状态 failed + error 事件，不挂起
-- [ ] PASS / FAIL：工具超时 → 观察中记录错误 → 运行仍能完成
-- [ ] PASS / FAIL：checkpoint 恢复演示成功（截图 / 终端输出存档）
-- [ ] PASS / FAIL：对比报告 10 任务 × 2 版本，含成功率 / 步数 / 延迟 / tokens / 成本 / 失败类型
-- [ ] PASS / FAIL：ADR-0006 已提交；`/v1/agent/run` 默认 v1，`AGENT_VERSION=v0` 可回退
-- [ ] PASS / FAIL：JD 第 2 轮 + 能力矩阵已更新
+- [x] PASS：图结构为 plan → act → tools → decide，条件边 continue→act / replan→plan / finish→synthesize → END；Mermaid 图已生成
+- [x] PASS：v0/v1 对齐测试（假 LLM，3 个任务）工具调用序列一致
+- [x] PASS：节点 RetryPolicy 生效（单测：第 1 次抛瞬时错误，第 2 次成功）
+- [x] PASS：主 provider 500 → 备用 provider 成功（respx 单测）；全部失败 → run 状态 failed + error 事件，不挂起（respx 被 openai 3.x httpx2 阻断，改用注入假 client 覆盖）
+- [x] PASS：工具超时 → 观察中记录错误 → 运行仍能完成
+- [ ] FAIL：checkpoint 恢复演示成功（截图 / 终端输出存档）——真实 CLI 演示未做（P1），逻辑由 `test_checkpoint.py` 覆盖
+- [x] PASS：对比报告 10 任务 × 2 版本，含成功率 / 步数 / 延迟 / tokens / 成本 / 失败类型
+- [x] PASS：ADR-0006 已提交；`/v1/agent/run` 默认 v1，`AGENT_VERSION=v0` 可回退（curl 实测两版均跑通）
+- [ ] FAIL（部分）：JD 第 2 轮暂缓（待猎聘数据）+ 能力矩阵已更新
 
 ## 8. 求职映射
 
 - 本周能力：LangGraph（StateGraph / reducer / 条件边 / RetryPolicy / checkpointer）、LLM 多供应商降级、故障注入测试、架构决策记录。
 - 简历 bullet 草稿：
-  - 将手写 Agent 迁移至 LangGraph 状态图，复用节点逻辑实现 v0/v1 行为对齐；10 任务对比显示成功率 **%→**%、平均步数 **→**。
+  - 将手写 Agent 迁移至 LangGraph 状态图，复用节点逻辑实现 v0/v1 行为对齐；10 任务对比显示成功率 60%→70%、平均步数 4.4→3.1，成本 −34%。
   - 设计三层可靠性策略（Gateway 重试 + Provider 自动降级 + 节点级 RetryPolicy）与 SQLite checkpoint，支持中断恢复；故障注入测试覆盖工具超时与 LLM 5xx。
 - 面试题：
   1. LangGraph 的 State reducer 是什么？`Annotated[list, operator.add]` 解决了什么问题？
@@ -98,10 +98,10 @@
 
 ## 11. 周复盘（Day42 结束时填写）
 
-- 完成：\_\_\_\_
-- 未完成 + 原因：\_\_\_\_
-- WorkPilot 本周多了什么可演示的东西：\_\_\_\_（Mermaid 图 + 恢复演示 + 对比表）
-- v0 vs v1 关键数字：成功率 ** / **，平均步数 ** / **，平均成本 ¥** / ¥**
-- LangGraph 解决了 W10 复盘里记下的哪个难点？没解决哪个？\_\_\_\_
-- 是否出现无效学习或范围扩张：\_\_\_\_
-- 下周调整：\_\_\_\_
+- 完成：LangGraph 迁移（state/graph/nodes，Day40）→ 三层可靠性（Gateway 降级 + 节点 RetryPolicy + SQLite checkpointer，Day41）→ 10 任务 v0/v1 量化对比 + ADR-0006 + `AGENT_VERSION` 开关默认 v1 + 能力矩阵更新（Day42）。
+- 未完成 + 原因：① JD 第 2 轮追踪——猎聘登录数据待用户提供，暂缓；② checkpoint 真实 CLI 恢复演示——P1 且逻辑已由 `test_checkpoint.py` 覆盖，未做终端演示。
+- WorkPilot 本周多了什么可演示的东西：`docs/agent-graph.md` Mermaid 图 + 断点续跑（单测）+ v0/v1 对比表（Mermaid 图 + 恢复演示 + 对比表）
+- v0 vs v1 关键数字：成功率 6/10 / 7/10，平均步数 4.4 / 3.1，平均成本 ¥0.0145 / ¥0.0096
+- LangGraph 解决了 W10 复盘里记下的哪个难点？没解决哪个？W10 复盘未填写（无存档），从本周数据看 LangGraph 解决了「循环终止不可靠」（as-07 v0 重复调工具 6 次达 max_steps，v1 3 次即 finish）与「状态不可持久化/不可可视化」（checkpoint + draw_mermaid + interrupt 原生能力）；未解决「共享 steps.py 里的工具重试逻辑」（as-06/as-09 两版同病 repeated_calls，属 W12 会话记忆/审批要处理的公共问题）。
+- 是否出现无效学习或范围扩张：无。严格「只做一件事」：未上 LangSmith/LangGraph Studio 云服务、未引入 LangChain 模型类、未改前端协议、未做 W12 的记忆与审批。
+- 下周调整：W12 优先处理共享层 repeated_calls 根因（会话记忆/上下文压缩），并补做 checkpoint 真实终端恢复演示；JD 第 2 轮待用户提供数据后补填。

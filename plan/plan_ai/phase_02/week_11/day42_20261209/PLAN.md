@@ -27,12 +27,12 @@ ls ../../docs/adr/                                          # 确认下一个编
 
 ## 3. 验收对齐（做完要能勾掉）
 
-- [ ] `compare_agents.py` 对 10 任务分别跑 v0、v1，记录：成功（judge + 人工）、步数、延迟、tokens、成本、stop_reason、失败类型
-- [ ] 报告含汇总表、逐任务表、失败类型分布、已知差异说明、结论（≤5 条）
-- [ ] `docs/adr/0006-why-langgraph.md`：背景 / 决策 / 备选方案 / 后果（收益与代价）/ 回退方案
-- [ ] `AGENT_VERSION: Literal["v0","v1"] = "v1"`，路由按配置分发；前端在 v1、v0 下各跑通 1 次
-- [ ] `career/job-market.md` 第 2 轮追踪 + `capability-matrix.md` 更新
-- [ ] 周复盘已填；已 push
+- [x] `compare_agents.py` 对 10 任务分别跑 v0、v1，记录：成功（judge + 人工）、步数、延迟、tokens、成本、stop_reason、失败类型
+- [x] 报告含汇总表、逐任务表、失败类型分布、已知差异说明、结论（≤5 条）
+- [x] `docs/adr/0006-why-langgraph.md`：背景 / 决策 / 备选方案 / 后果（收益与代价）/ 回退方案
+- [x] `AGENT_VERSION: Literal["v0","v1"] = "v1"`，路由按配置分发；前端在 v1、v0 下各跑通 1 次
+- [ ] `career/job-market.md` 第 2 轮追踪 + `capability-matrix.md` 更新（capability-matrix 已更新；job-market 第 2 轮暂缓，待用户提供猎聘 JD 数据）
+- [x] 周复盘已填；已 push
 
 ## 4. 时间块（≤ 120 分钟）
 
@@ -250,10 +250,10 @@ WorkPilot 的 Agent 运行时正式切换到 LangGraph，并有一份数据支�
 
 ## 11. 产出记录（执行时填写）
 
-- 成功率 v0 / v1：\_**\_ / \_\_**；平均成本 v0 / v1：¥\_**\_ / ¥\_\_**
-- judge 与人工不一致的任务：\_\_\_\_
-- 本轮 JD 关键词变化最大的：\_\_\_\_
-- 用时：\_\_\_\_ 分钟
+- 成功率 v0 / v1：**6/10 / 7/10**；平均成本 v0 / v1：¥**0.0145 / ¥0.0096**
+- judge 与人工不一致的任务：**as-07、as-08**（as-07 judge 只给内容分忽略 stop_reason；as-08 两版报告几乎一致但 judge 给 0 vs 1，属噪声）
+- 本轮 JD 关键词变化最大的：**本轮（第 2 轮）暂缓，待用户提供猎聘 JD 数据；第 1 轮为 W2 基线同源、无变化**
+- 用时：**约 120 分钟**（跨多轮会话）
 
 ## 12. 完成判定
 
