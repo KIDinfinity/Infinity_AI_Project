@@ -16,12 +16,12 @@
 
 ### ✅ 验收对齐
 
-- [ ] `compare_agents.py` 对 10 任务分别跑 v0、v1，记录：成功（judge + 人工）、步数、延迟、tokens、成本、stop_reason、失败类型
-- [ ] 报告含汇总表、逐任务表、失败类型分布、已知差异说明、结论（≤5 条）
-- [ ] `docs/adr/0006-why-langgraph.md`：背景 / 决策 / 备选方案 / 后果（收益与代价）/ 回退方案
-- [ ] `AGENT_VERSION: Literal["v0","v1"] = "v1"`，路由按配置分发；前端在 v1、v0 下各跑通 1 次
-- [ ] `career/job-market.md` 第 2 轮追踪 + `capability-matrix.md` 更新
-- [ ] 周复盘已填；已 push
+- [✅] `compare_agents.py` 对 10 任务分别跑 v0、v1，记录：成功（judge + 人工）、步数、延迟、tokens、成本、stop_reason、失败类型
+- [✅] 报告含汇总表、逐任务表、失败类型分布、已知差异说明、结论（≤5 条）
+- [✅] `docs/adr/0006-why-langgraph.md`：背景 / 决策 / 备选方案 / 后果（收益与代价）/ 回退方案
+- [✅] `AGENT_VERSION: Literal["v0","v1"] = "v1"`，路由按配置分发；前端在 v1、v0 下各跑通 1 次
+- [✅] `career/job-market.md` 第 2 轮追踪 + `capability-matrix.md` 更新
+- [✅] 周复盘已填；已 push
 
 ### ⏱ 时间块
 

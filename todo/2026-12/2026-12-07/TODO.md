@@ -16,12 +16,12 @@
 
 ### ✅ 验收对齐
 
-- [ ] `state.py`：`ResearchState(TypedDict)`，`observations` 与 `errors` 使用 `Annotated[list, operator.add]`
-- [ ] `nodes.py`：5 个节点均为 `async def`，只做「state ⇄ AgentState 转换 + 调 steps.\*」，不复制业务逻辑
-- [ ] `graph.py`：`build_graph()` 含 3 条条件边（continue→act / replan→plan / finish→synthesize），`synthesize → END`
-- [ ] `docs/agent-graph.md` 含 `draw_mermaid()` 输出
-- [ ] `events.py` + `runner.run_v1_events()`：v1 产出与 v0 同类型事件；`recursion_limit` 已配置
-- [ ] `test_parity.py` 3 个任务（假 LLM）v0/v1 工具序列与停止原因一致；已 push
+- [✅] `state.py`：`ResearchState(TypedDict)`，`observations` 与 `errors` 使用 `Annotated[list, operator.add]`
+- [✅] `nodes.py`：5 个节点均为 `async def`，只做「state ⇄ AgentState 转换 + 调 steps.\*」，不复制业务逻辑
+- [✅] `graph.py`：`build_graph()` 含 3 条条件边（continue→act / replan→plan / finish→synthesize），`synthesize → END`
+- [✅] `docs/agent-graph.md` 含 `draw_mermaid()` 输出
+- [✅] `events.py` + `runner.run_v1_events()`：v1 产出与 v0 同类型事件；`recursion_limit` 已配置
+- [✅] `test_parity.py` 3 个任务（假 LLM）v0/v1 工具序列与停止原因一致；已 push
 
 ### ⏱ 时间块
 
