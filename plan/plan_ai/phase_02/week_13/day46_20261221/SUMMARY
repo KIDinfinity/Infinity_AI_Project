@@ -1,0 +1,104 @@
+# Day 46 SUMMARY · WorkPilot MCP Server（stdio）
+
+## 一、今天做了什么（按 Step 1–6）
+
+| Step | 内容 | 结果 |
+| ---- | ---- | ---- |
+| Step 1 | 后端补只读入口 `POST /v1/tools/invoke` | ✅ `apps/api/app/routes/tools.py`（白名单 `MCP_EXPOSED` + `permission=="read"` 双重判断）；`main.py` 注册 router；3 个 pytest 通过 |
+| Step 2 | 初始化 MCP Server 项目 | ✅ `apps/mcp-server` 独立 uv 项目（`mcp[cli]<2` + `httpx`，清华镜像） |
+| Step 3 | 写 `server.py`（3 个只读工具） | ✅ `kb_search` / `kb_ask` / `gitea_repo_read`，日志走 stderr |
+| Step 4 | Inspector 调试 | ✅ stdio 握手 + `tools/list` + 3 个 `tools/call` 端到端通过；停 API 后返回 `isError` 且 Server 不崩 |
+| Step 5 | P2：resource + prompt | ✅ `workpilot://docs/{doc_id}` 资源模板 + `research_brief` prompt |
+| Step 6 | README + 提交 | ✅ `README.md`（环境变量 + `uv run mcp dev`）+ 提交 push |
+
+## 二、实际实现与 PLAN 样板的三处修正
+
+1. **`gitea_repo_read` 入参**：后端 `RepoReadArgs` 是单个 `repo: str`（`owner/repo`），不是 `owner`+`repo`。MCP 工具签名改为 `gitea_repo_read(repo: str, path: str = "README.md")`。
+2. **`/v1/kb/search` 返回裸 list**（`[Hit,...]`），不是 `{"hits":[...]}`；`/v1/kb/ask` 的 Citation 用 `n` 而非 `index`。`server.py` 已按实际 schema 调整。
+3. **resource 用 chunks 接口**：后端无 `GET /v1/kb/docs/{doc_id}` 全文接口，改用 `GET /v1/kb/docs/{doc_id}/chunks` 取回全部 chunk 原文。
+
+## 三、§11 产出记录
+
+- `/v1/kb/search` 是新建还是已有：**已有**（Day17，无需新建）
+- Inspector 中 3 个工具调用结果：全部成功（kb_search 命中 PROJECT_STANDARD.md / git-branching.md；kb_ask 带 `[2][4]` 引用；gitea_repo_read 返回 workpilot README 正文）
+- API 停止时 Inspector 显示：`Error executing tool kb_search: All connection attempts failed`（`isError=true`），Server 不崩溃
+- P2 resource / prompt 是否完成：**已完成**（resource 注册为 resourceTemplate，prompt `research_brief` 可列出）
+- 卡点：无（mcp 2.x 将 FastMCP 改名 MCPServer，故 pin `mcp[cli]<2` 保持 v1 稳定 API）
+- 用时：约 90 分钟
+
+## 四、验收对齐（§3 逐条，完整可执行命令）
+
+> 通用前置：需要启动 WorkPilot API 时，先在独立终端执行
+> `cd /Users/infinity/lab/workpilot/apps/api && uv run uvicorn app.main:app --port 8000`
+
+### 验收 1 — `apps/mcp-server` 为独立 uv 项目，`uv run server.py` 可启动（stdio 无 stdout 日志）
+
+```bash
+cd /Users/infinity/lab/workpilot/apps/mcp-server && printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"verify","version":"0"}}}' | timeout 5 uv run server.py
+```
+
+预期：stdout 只输出一行 JSON-RPC 响应（`"serverInfo":{"name":"workpilot",...}`），无任何日志/print 混入。
+
+### 验收 2 — Inspector 列出 3 个工具，各调用成功一次
+
+```bash
+cd /Users/infinity/lab/workpilot/apps/mcp-server && export WORKPILOT_API_URL=http://127.0.0.1:8000 && uv run mcp dev server.py
+```
+
+浏览器打开终端打印的地址 → Connect → Tools → List Tools，依次调用：
+
+| 工具 | 输入 JSON | 预期 |
+| ---- | --------- | ---- |
+| kb_search | `{"query":"分支命名","top_k":3}` | 片段含 `PROJECT_STANDARD.md` / `git-branching.md` 来源 |
+| kb_ask | `{"question":"提交信息格式是什么？"}` | 带 `[2][4]` 引用的答案 |
+| gitea_repo_read | `{"repo":"infinity/workpilot","path":"README.md"}` | `# WorkPilot` 开头的 README 正文 |
+
+（命令行等价验证，无需浏览器，结果直接打印在终端）：
+
+```bash
+cd /Users/infinity/lab/workpilot/apps/mcp-server && printf '%s\n' \
+ '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"v","version":"0"}}}' \
+ '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+ '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+ '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"gitea_repo_read","arguments":{"repo":"infinity/workpilot","path":"README.md"}}}' \
+ | timeout 20 uv run server.py
+```
+
+预期：`tools/list` 返回 `kb_search`、`kb_ask`、`gitea_repo_read`；最后的 `tools/call` 返回 README 正文。
+
+### 验收 3 — `POST /v1/tools/invoke` 调 `gitea_issue_create` 返回 403，pytest 通过
+
+（先按「通用前置」启动 API，然后）
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/v1/tools/invoke -H 'Content-Type: application/json' -d '{"name":"gitea_issue_create","args":{"title":"t","body":"b"}}'
+```
+
+预期：`{"error":{"code":"TOOL_FORBIDDEN","message":"tool not exposed to MCP: gitea_issue_create",...}}`，HTTP 状态 403（`curl -s -o /dev/null -w '%{http_code}\n' ...` 可确认是 403）。
+
+```bash
+cd /Users/infinity/lab/workpilot/apps/api && uv run pytest tests/unit/test_tools_invoke.py -q
+```
+
+预期：`3 passed`。
+
+### 验收 4 — `grep -rn "from app" apps/mcp-server/*.py` 无输出
+
+```bash
+cd /Users/infinity/lab/workpilot && grep -rn "from app" apps/mcp-server/*.py; echo "exit=$?"
+```
+
+预期：无任何输出，`exit=1`（grep 未命中），证明未 import 后端内部代码。
+
+### 验收 5 — 代码已 push 到 Gitea
+
+```bash
+cd /Users/infinity/lab/workpilot && git log --oneline -3 && echo "--- origin(Gitea) ---" && git ls-remote origin main && echo "--- github ---" && git ls-remote github main
+```
+
+预期：本地最新提交为 `day46 ...`，`origin`（Gitea）与 `github` 远端均有该提交的 SHA。
+
+## 五、提交与 push
+
+- workpilot：`day46 add WorkPilot MCP server (stdio) with read-only kb/gitea tools` → push `origin/main`（Gitea）+ `github/main`
+- a_future：`day46 MCP server summary`（仅 SUMMARY 文件）→ push `feature/init`
