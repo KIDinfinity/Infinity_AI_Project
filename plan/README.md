@@ -12,6 +12,7 @@
 | [plan_ai/](plan_ai/)                         | WorkPilot | 半年 AI 智能解决方案孵化（DA-01）                                | 执行中（W1） |
 | [plan_guitar_compose/](plan_guitar_compose/) | 宿命五章  | 5 首原创吉他曲（宿命感，每首 3 分钟，1 个月）                    | 待执行       |
 | [plan_teach/](plan_teach/)                   | 教资科二  | 教师资格证笔试科目二（中学教育知识与能力），目标 85–90 分，17 周 | 待执行       |
+| [plan_yolo/](plan_yolo/)                     | 工业视觉第一年 | 制造业计算机视觉/视觉系统工程师第一年学习路线（主线求职 + 义乌质检副业），48 周（仅周级别，无逐日拆解） | 待执行       |
 
 > 新增 project 时：在 `plan/` 下新建 `plan_<name>/`，按 `phase_XX/week_XX/dayNN_YYYYMMDD/` 三级结构组织。
 
