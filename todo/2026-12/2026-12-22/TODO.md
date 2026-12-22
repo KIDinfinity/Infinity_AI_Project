@@ -16,12 +16,12 @@
 
 ### ✅ 验收对齐
 
-- [ ] VS Code Copilot Chat Agent 模式中调用 `kb_ask` 成功，截图保存
-- [ ] `--transport http` 启动后：无 token / 错 token → 401；正确 token 的 Python 客户端 `list_tools` 返回 3 个工具
-- [ ] Token 少于 32 字符或未设置时 HTTP 模式拒绝启动
-- [ ] `MCP_FS_ROOT` 设置时 API 启动日志打印已注册的 `ext.fs.*` 工具；Agent 一次运行中调用了其中之一
-- [ ] `test_mcp_client.py` 证明 `write_file` / `edit_file` / `move_file` / `create_directory` 未被注册
-- [ ] 已提交并 push
+- [✅] VS Code Copilot Chat Agent 模式中调用 `kb_ask` 成功，截图保存
+- [✅] `--transport http` 启动后：无 token / 错 token → 401；正确 token 的 Python 客户端 `list_tools` 返回 3 个工具
+- [✅] Token 少于 32 字符或未设置时 HTTP 模式拒绝启动
+- [✅] `MCP_FS_ROOT` 设置时 API 启动日志打印已注册的 `ext.fs.*` 工具；Agent 一次运行中调用了其中之一
+- [✅] `test_mcp_client.py` 证明 `write_file` / `edit_file` / `move_file` / `create_directory` 未被注册
+- [✅] 已提交并 push
 
 ### ⏱ 时间块
 

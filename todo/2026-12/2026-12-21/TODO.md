@@ -16,11 +16,11 @@
 
 ### ✅ 验收对齐
 
-- [ ] `apps/mcp-server` 为独立 uv 项目，`uv run server.py` 可启动（stdio 下无任何 stdout 日志输出）
-- [ ] Inspector Tools 页列出 `kb_search`、`kb_ask`、`gitea_repo_read` 3 个工具，各调用成功一次
-- [ ] `POST /v1/tools/invoke` 调 `gitea_issue_create` 返回 403，pytest 通过
-- [ ] `grep -rn "from app" apps/mcp-server/*.py` 无输出（证明未 import 后端内部代码）
-- [ ] 代码已 push 到 Gitea
+- [✅] `apps/mcp-server` 为独立 uv 项目，`uv run server.py` 可启动（stdio 下无任何 stdout 日志输出）
+- [✅] Inspector Tools 页列出 `kb_search`、`kb_ask`、`gitea_repo_read` 3 个工具，各调用成功一次
+- [✅] `POST /v1/tools/invoke` 调 `gitea_issue_create` 返回 403，pytest 通过
+- [✅] `grep -rn "from app" apps/mcp-server/*.py` 无输出（证明未 import 后端内部代码）
+- [✅] 代码已 push 到 Gitea
 
 ### ⏱ 时间块
 

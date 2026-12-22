@@ -16,13 +16,13 @@
 
 ### ✅ 验收对齐
 
-- [ ] `ResearchState` 新增 `messages: Annotated[list[AnyMessage], add_messages]`、`summary: str`
-- [ ] `observations` / `errors` 改为可重置 reducer；`new_turn_input()` 每轮重置单次运行字段
-- [ ] `synthesize` 节点把报告 Markdown 作为 `AIMessage` 追加到 messages
-- [ ] `context.py`：`count_tokens()`（tiktoken `cl100k_base` 近似）+ `history_for_prompt()`；`summarize` 节点超阈值时压缩，保留最近 `KEEP_LAST=4` 条
-- [ ] planner / synthesizer 提示词带「对话历史」；planner 提示词升级 v1.2（追问规则）
-- [ ] API：`RunIn.conversation_id` 可选；`thread_id = conversation_id`；同会话有 running / waiting_approval 运行时返回 409；响应头 `X-Conversation-Id`
-- [ ] 3 个测试全绿；curl 追问演示成功；已 push
+- [✅] `ResearchState` 新增 `messages: Annotated[list[AnyMessage], add_messages]`、`summary: str`
+- [✅] `observations` / `errors` 改为可重置 reducer；`new_turn_input()` 每轮重置单次运行字段
+- [✅] `synthesize` 节点把报告 Markdown 作为 `AIMessage` 追加到 messages
+- [✅] `context.py`：`count_tokens()`（tiktoken `cl100k_base` 近似）+ `history_for_prompt()`；`summarize` 节点超阈值时压缩，保留最近 `KEEP_LAST=4` 条
+- [✅] planner / synthesizer 提示词带「对话历史」；planner 提示词升级 v1.2（追问规则）
+- [✅] API：`RunIn.conversation_id` 可选；`thread_id = conversation_id`；同会话有 running / waiting_approval 运行时返回 409；响应头 `X-Conversation-Id`
+- [✅] 3 个测试全绿；curl 追问演示成功；已 push
 
 ### ⏱ 时间块
 

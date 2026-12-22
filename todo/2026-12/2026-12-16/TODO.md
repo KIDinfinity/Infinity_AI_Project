@@ -16,14 +16,14 @@
 
 ### ✅ 验收对齐
 
-- [ ] `registry.execute(name, args, *, approved=False)`：非 read 工具未审批直接返回 `approval_required`（单测）
-- [ ] `gitea_issue_create`：permission=write，仓库固定为 `GITEA_SANDBOX_REPO`（不接受模型传入 repo），使用 `GITEA_WRITE_TOKEN`
-- [ ] `hitl.approve_node` 在写工具前 `interrupt()`；路由 act →（write）approve →（批准）tools /（拒绝）decide
-- [ ] SSE 新事件 `approval_required`；AgentRun 置 `waiting_approval` + `pending_action`
-- [ ] `POST /v1/agent/runs/{id}/approve {decision, edited_args}`：状态校验（非 waiting_approval 返回 409）、审计记录、`Command(resume=...)` 续跑并继续推 SSE
-- [ ] `test_hitl.py`：中断时 0 次、拒绝后 0 次、批准后 1 次、修改参数后请求体为修改值
-- [ ] 前端 `ApprovalCard`（P1）；SP-B 迷你流程建 ≥2 个 Issue（P1）；简历更新（P1）
-- [ ] tag `v0.8.0` 推送；周复盘
+- [✅] `registry.execute(name, args, *, approved=False)`：非 read 工具未审批直接返回 `approval_required`（单测）
+- [✅] `gitea_issue_create`：permission=write，仓库固定为 `GITEA_SANDBOX_REPO`（不接受模型传入 repo），使用 `GITEA_WRITE_TOKEN`
+- [✅] `hitl.approve_node` 在写工具前 `interrupt()`；路由 act →（write）approve →（批准）tools /（拒绝）decide
+- [✅] SSE 新事件 `approval_required`；AgentRun 置 `waiting_approval` + `pending_action`
+- [✅] `POST /v1/agent/runs/{id}/approve {decision, edited_args}`：状态校验（非 waiting_approval 返回 409）、审计记录、`Command(resume=...)` 续跑并继续推 SSE
+- [✅] `test_hitl.py`：中断时 0 次、拒绝后 0 次、批准后 1 次、修改参数后请求体为修改值
+- [✅] 前端 `ApprovalCard`（P1）；SP-B 迷你流程建 ≥2 个 Issue（P1）；简历更新（P1）
+- [✅] tag `v0.8.0` 推送；周复盘
 
 ### ⏱ 时间块
 

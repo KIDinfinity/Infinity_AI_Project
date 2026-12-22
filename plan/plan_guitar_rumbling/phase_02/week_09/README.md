@@ -1,1 +1,1 @@
-# Week 09 · Verse B Rhythm1（m59-74）完整（Phase 2 · 2027-01-25 → 2027-01-29）
+# Week 09 · Solo B（m50-58）+ Chorus Rhythm1 开头（Phase 2 · 2027-02-01 → 2027-02-05）

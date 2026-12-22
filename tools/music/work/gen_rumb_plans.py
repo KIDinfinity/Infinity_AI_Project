@@ -7,14 +7,30 @@ Each PLAN.md embeds real ASCII tab rendered from the gp5 for that day's measures
 """
 import json
 import os
-from datetime import date
+from datetime import date, timedelta
 
 ROOT = '/Users/infinity/Documents/a_future'
 DATA = json.load(open(f'{ROOT}/tools/music/work/rumb_data.json'))
 OUT = f'{ROOT}/plan/plan_guitar_rumbling'
 META = DATA['meta']
 TRACKS = DATA['tracks']
-CAL = DATA['calendar']  # 16 weeks x 5 days (Mon-Fri), start 2026-10-19
+
+# ---------------------------------------------------------------- calendar
+START = date(2026, 12, 23)
+N_WEEKS = 18
+
+
+def build_calendar():
+    """18 weeks x 5 consecutive days, starting 2026-12-23."""
+    cal = []
+    for w in range(1, N_WEEKS + 1):
+        days = [(START + timedelta(days=(w - 1) * 5 + i)).strftime('%Y-%m-%d')
+                for i in range(5)]
+        cal.append(dict(week=w, days=days))
+    return cal
+
+
+CAL = build_calendar()
 
 # ---------------------------------------------------------------- technique lib
 TECH = {
@@ -54,14 +70,14 @@ TECH = {
         traps=['认错弦/品导致音高错','快音处抢拍','不降速硬冲，错误固化'],
         keep='当日小节 60bpm 连续弹 3 遍无错'),
     'rhythm': dict(
-        title='强力和弦节奏（含闷音）',
+        title='4/8 分强力和弦节奏（含闷音）',
         check=['当日小节和弦切换干净、闷音到位、节奏对齐节拍器'],
         tips=['右手小鱼际轻压琴桥处琴弦做闷音（palm mute）','闷音时拨片继续稳定上下拨','节奏优先：先只扫节奏型，再加左手和弦'],
         steps=['单独练右手闷音节奏型（空弦，不按和弦）','加入左手和弦，先慢速换和弦','挂节拍器 60bpm，对齐每拍'],
         traps=['闷音压太紧变死音、太松变杂音','换和弦时节奏断拍','只关注左手忘记右手节奏'],
         keep='右手闷音节奏型 + 2 个和弦切换各 60bpm 3 遍'),
     'clean': dict(
-        title='Clean 分解和弦',
+        title='Clean 分解和弦/琶音',
         check=['当日分解和弦每个音清晰、力度均匀、按弦干净'],
         tips=['分解和弦逐音弹，右手用指弹或轻拨','低音先弹根音，再依次高音','保持指型，按满拍不提前松开'],
         steps=['逐和弦认音（根音+和弦内音）','右手分解节奏型空弦练 3 遍','双手合，慢速弹当日小节'],
@@ -75,7 +91,7 @@ TECH = {
         traps=['接缝处断拍/犹豫','前后速度不一致','只练各段不练拼接'],
         keep='最卡的接缝单独练 5 遍 + 整段连续 1 遍'),
     'speed': dict(
-        title='提速',
+        title='提速（16/32 分快速跑动）',
         check=['目标速度下当日小节/段落能完整弹下、节奏稳定'],
         tips=['每次提速 5-8bpm，弹稳了再提','用节拍器锁死节奏，不凭感觉','快音处仍要保持音准与干净'],
         steps=['从上次稳定速度弹 1 遍热身','+5bpm 弹 2 遍，无错再 +5bpm','记下当日最高稳定速度'],
@@ -88,6 +104,62 @@ TECH = {
         steps=['完整弹并录音','回放对照 tab 逐段标记错误','列出明日要补的 2-3 处'],
         traps=['只录不听','录一次不满意就放弃','错误点不记录，下次重犯'],
         keep='完整录音 1 遍 + 错误清单'),
+    'mute': dict(
+        title='闷音（palm mute）',
+        check=['8 分 chug 闷音均匀，节奏对齐节拍器 60bpm，音色发闷但不死'],
+        tips=['右手小鱼际轻压在琴桥处琴弦上','拨片继续稳定上下交替拨','压力只够让音发闷，不压死'],
+        steps=['右手小鱼际轻触琴桥，弹空弦听闷音','8 分音符 down-up 交替闷音','挂节拍器 60bpm，稳定连续 chug'],
+        traps=['压太紧变死音、压太松变杂音','闷音时手腕僵硬','只练 down 不练 up 交替'],
+        keep='8 分闷音 chug 60bpm 连续 4 小节'),
+    'dotted': dict(
+        title='附点 8 分节奏型',
+        check=['附点 8 分 + 16 分节奏型对齐节拍器，长短拍准确'],
+        tips=['附点让长音延长半拍，短音贴后','先慢速数拍再加速','用节拍器锁定 3:1 长短比例'],
+        steps=['嘴数「长-短」慢速打拍','挂节拍器 60bpm 弹附点节奏型','逐段对齐，长短分明'],
+        traps=['长短拍倒置','抢拍导致短音变 8 分','不数拍凭感觉'],
+        keep='附点节奏型 60bpm 连续 4 小节'),
+    'hammer': dict(
+        title='击弦（hammer-on）',
+        check=['击弦音清晰响亮，与拨弦音音量接近，无闷音'],
+        tips=['左手手指快速垂直敲击目标品','击弦靠手指瞬间发力，不用手腕','先拨低音再击高音，听清两音'],
+        steps=['低把位 1 品拨弦 + 2 品击弦','换不同弦/品重复击弦','连进当日小节，听击弦是否清晰'],
+        traps=['击弦力度不足变闷音','手指离弦太高敲不准','击弦后手指塌'],
+        keep='单弦击弦上下行各 3 遍'),
+    'pulloff': dict(
+        title='勾弦 + 击勾组合',
+        check=['勾弦音清晰，击勾组合连续不断音'],
+        tips=['勾弦时手指向下斜勾离弦，带动琴弦发声','先按两品再勾，声音要亮','击弦与勾弦连贯成一体'],
+        steps=['2 品按弦 + 勾到 1 品，听勾弦音','击勾（hammer+pull-off）组合循环','连进当日小节慢速练'],
+        traps=['勾弦只是抬手不发力','勾弦勾到邻弦','击勾之间断拍'],
+        keep='击勾组合上下行各 3 遍'),
+    'slide': dict(
+        title='滑音',
+        check=['滑音过程不断音，起止品音高准确'],
+        tips=['按弦手指保持压力滑向目标品','滑行速度均匀，不突然跳','听清起点音与终点音'],
+        steps=['低把位滑 1 品→3 品，保持按弦','反向滑音 3 品→1 品','连进当日小节，慢速练滑音'],
+        traps=['滑行中松弦断音','滑过头或不到位','滑音速度忽快忽慢'],
+        keep='单弦上下滑音各 5 遍'),
+    'harmonic': dict(
+        title='泛音（自然泛音）',
+        check=['泛音清亮，在 12/7/5 品泛音点稳定弹出'],
+        tips=['手指轻触泛音点正上方，不按到底','拨响后立即离弦，泛音才清亮','找 12 品、7 品、5 品自然泛音点'],
+        steps=['12 品自然泛音单音','7 品、5 品泛音点逐一试','连进当日小节，标注泛音点'],
+        traps=['手指按太实变成实音','拨响后不离开泛音点','找不到泛音点导致杂音'],
+        keep='12/7/5 品泛音各 3 遍'),
+    'letring': dict(
+        title='延音',
+        check=['按满时值不提前松弦，延音持续到下一拍'],
+        tips=['和弦/单音按满整拍再换','换把时保持上一音延音','听时值是否被提前截断'],
+        steps=['单音延音弹 4 拍再松','和弦延音换把练习','连进当日小节，检查延音点'],
+        traps=['提前松弦断音','换把时延音断开','只顾下一音忽略时值'],
+        keep='延音 + 换把组合 3 遍'),
+    'tremolo': dict(
+        title='震音拨（快速交替拨）',
+        check=['快速交替拨弦节奏均匀，音色稳定'],
+        tips=['手腕放松小幅快速上下交替','拨片尖端轻触弦，不要入弦太深','先慢速均匀再逐步提速'],
+        steps=['单弦慢速 down-up 交替','逐步加快保持均匀','连进当日小节，标出震音处'],
+        traps=['只靠整臂发力','越拨越乱节奏崩','入弦太深卡弦'],
+        keep='单弦震音拨 60→90bpm 各 3 遍'),
 }
 
 # ---------------------------------------------------------------- tab renderer
@@ -250,6 +322,91 @@ def practice_detail(track_no, a, b):
     return '\n'.join(lines), pos, focus
 
 
+# ---------------------------------------------------------------- fundamentals
+# Phase 0 基本功 15 天（W1-3），按顺序；slug 用于曲目日反查跳转。
+FUNDAMENTALS = [
+    dict(slug='fund-posture', title='持琴与坐姿', tag='hold'),
+    dict(slug='fund-alt-picking', title='右手交替拨弦', tag='pick'),
+    dict(slug='fund-fretting', title='左手按弦与爬格', tag='fret'),
+    dict(slug='fund-power-chord', title='强力和弦 E5/A5', tag='power'),
+    dict(slug='fund-chug-4-8', title='4 分/8 分强力和弦节奏', tag='rhythm'),
+    dict(slug='fund-palm-mute', title='闷音（8 分 chug）', tag='mute'),
+    dict(slug='fund-dotted-8', title='附点 8 分节奏型', tag='dotted'),
+    dict(slug='fund-hammer-on', title='击弦', tag='hammer'),
+    dict(slug='fund-pull-off', title='勾弦 + 击勾组合', tag='pulloff'),
+    dict(slug='fund-slide', title='滑音', tag='slide'),
+    dict(slug='fund-harmonic', title='泛音（自然泛音）', tag='harmonic'),
+    dict(slug='fund-let-ring', title='延音', tag='letring'),
+    dict(slug='fund-tremolo', title='震音拨（快速交替拨）', tag='tremolo'),
+    dict(slug='fund-fast-runs', title='16 分/32 分快速跑动', tag='speed'),
+    dict(slug='fund-arpeggio', title='Clean 分解和弦/琶音', tag='clean'),
+]
+
+FUND_INDEX = {}
+for _i, _f in enumerate(FUNDAMENTALS):
+    _f['week'] = _i // 5 + 1
+    _f['dayno'] = _i + 1
+    FUND_INDEX[_f['slug']] = _f
+
+FX_TO_SLUG = {
+    'pm': 'fund-palm-mute',
+    'hammer': 'fund-hammer-on',
+    'slide': 'fund-slide',
+    'harmonic': 'fund-harmonic',
+    'letRing': 'fund-let-ring',
+    'tremolo': 'fund-tremolo',
+}
+
+
+def section_techs(track_no, a, b):
+    """扫描 a..b 小节，返回去重、固定顺序的 [(中文标签, slug), ...]。"""
+    track = TRACKS[str(track_no)]
+    fx_set = set()
+    units = set()
+    has_power = False
+    for m in range(a, b + 1):
+        key = str(m)
+        if key not in track['measures']:
+            continue
+        for beat in track['measures'][key]['beats']:
+            units.add(beat['units'])
+            ns = beat['notes']
+            for n in ns:
+                for k in n.get('fx', {}):
+                    fx_set.add(k)
+            if power_chord(ns):
+                has_power = True
+
+    slugs = []
+    for k in sorted(fx_set):
+        if k in FX_TO_SLUG:
+            slugs.append(FX_TO_SLUG[k])
+    for u in sorted(units):
+        if u in (4, 2):
+            slugs.append('fund-chug-4-8')
+        elif abs(u - 3.0) < 1e-9:
+            slugs.append('fund-dotted-8')
+        elif u in (1, 0.5):
+            slugs.append('fund-fast-runs')
+    if track_no == 4:
+        slugs.append('fund-arpeggio')
+    if has_power:
+        slugs.append('fund-power-chord')
+
+    seen = []
+    for s in slugs:
+        if s not in seen:
+            seen.append(s)
+    return [(FUND_INDEX[s]['title'], s) for s in seen]
+
+
+def slug_link(slug):
+    """返回 slug 对应基本功天 PLAN.md 相对当前 day 目录的跳转路径。"""
+    f = FUND_INDEX[slug]
+    fund_date = CAL[f['week'] - 1]['days'][(f['dayno'] - 1) % 5]
+    return f'../../../phase_00/week_{f["week"]:02d}/day{f["dayno"]:02d}_{fund_date}/PLAN.md'
+
+
 # ---------------------------------------------------------------- day mapping
 # (track, m_start, m_end, title, tag)  -> one day
 def seg(track, a, b, title, tag):
@@ -257,112 +414,126 @@ def seg(track, a, b, title, tag):
 
 
 DAYMAP = {
-    1: [  # W1 基础入门
+    1: [  # W1 Phase 0 基本功
+        seg(0, 0, 0, '持琴与坐姿', 'hold'),
+        seg(0, 0, 0, '右手交替拨弦', 'pick'),
+        seg(0, 0, 0, '左手按弦与爬格', 'fret'),
+        seg(0, 0, 0, '强力和弦 E5/A5', 'power'),
+        seg(0, 0, 0, '4 分/8 分强力和弦节奏', 'rhythm'),
+    ],
+    2: [  # W2 Phase 0 基本功
+        seg(0, 0, 0, '闷音（8 分 chug）', 'mute'),
+        seg(0, 0, 0, '附点 8 分节奏型', 'dotted'),
+        seg(0, 0, 0, '击弦', 'hammer'),
+        seg(0, 0, 0, '勾弦 + 击勾组合', 'pulloff'),
+        seg(0, 0, 0, '滑音', 'slide'),
+    ],
+    3: [  # W3 Phase 0 基本功
+        seg(0, 0, 0, '泛音（自然泛音）', 'harmonic'),
+        seg(0, 0, 0, '延音', 'letring'),
+        seg(0, 0, 0, '震音拨（快速交替拨）', 'tremolo'),
+        seg(0, 0, 0, '16 分/32 分快速跑动', 'speed'),
+        seg(0, 0, 0, 'Clean 分解和弦/琶音', 'clean'),
+    ],
+    4: [  # W4 Phase 1 = 原 W1 基础入门
         seg(0, 0, 0, '持琴姿势 + 认识吉他各部分', 'hold'),
         seg(0, 0, 0, '右手拨弦（空弦）', 'pick'),
         seg(0, 0, 0, '左手按弦 + 1-2-3-4 爬格', 'fret'),
         seg(0, 0, 0, '强力和弦入门 E5/A5', 'power'),
         seg(1, 1, 2, '读六线谱 + Solo A 开头认音（m1-2）', 'solo'),
     ],
-    2: [  # W2
+    5: [  # W5 = 原 W2
         seg(1, 1, 2, 'Solo A m1-2 慢速', 'solo'),
         seg(1, 3, 4, 'Solo A m3-4 慢速', 'solo'),
         seg(1, 5, 6, 'Solo A m5-6 慢速', 'solo'),
         seg(1, 1, 6, 'Solo A m1-6 串联', 'assemble'),
         seg(2, 13, 13, 'Verse A 强力和弦认音（m13）', 'rhythm'),
     ],
-    3: [  # W3
+    6: [  # W6 = 原 W3
         seg(1, 7, 8, 'Solo A m7-8 慢速', 'solo'),
         seg(1, 9, 10, 'Solo A m9-10 慢速', 'solo'),
         seg(1, 11, 12, 'Solo A m11-12 慢速', 'solo'),
         seg(1, 7, 12, 'Solo A m7-12 串联', 'assemble'),
         seg(1, 1, 12, 'Solo A 全段（m1-12）完整', 'assemble'),
     ],
-    4: [  # W4
+    7: [  # W7 = 原 W4
         seg(2, 13, 16, 'Verse A Rhythm1 m13-16', 'rhythm'),
         seg(2, 17, 20, 'Verse A Rhythm1 m17-20', 'rhythm'),
         seg(2, 21, 24, 'Verse A Rhythm1 m21-24', 'rhythm'),
         seg(2, 13, 24, 'Verse A Rhythm1 m13-24 串联', 'assemble'),
         seg(1, 1, 12, 'Solo A 复练 + 录音自检', 'record'),
     ],
-    5: [  # W5 -> M1 验收
+    8: [  # W8 = 原 W5 -> M1 验收
         seg(2, 25, 28, 'Verse A Rhythm1 m25-28', 'rhythm'),
         seg(2, 29, 32, 'Verse A Rhythm1 m29-32', 'rhythm'),
         seg(2, 33, 34, 'Verse A Rhythm1 m33-34 收尾', 'rhythm'),
         seg(2, 13, 34, 'Verse A Rhythm1 全段（m13-34）', 'assemble'),
         seg(1, 1, 12, 'M1 验收：Solo A 完整不断不错', 'record'),
     ],
-    6: [  # W6
+    9: [  # W9 = 原 W6
         seg(1, 50, 52, 'Solo B m50-52 慢速', 'solo'),
         seg(1, 53, 55, 'Solo B m53-55 慢速', 'solo'),
         seg(1, 56, 58, 'Solo B m56-58 慢速', 'solo'),
         seg(1, 50, 58, 'Solo B 全段（m50-58）串联', 'assemble'),
         seg(2, 35, 38, 'Chorus Rhythm1 m35-38', 'rhythm'),
     ],
-    7: [  # W7
+    10: [  # W10 = 原 W7
         seg(2, 39, 42, 'Chorus Rhythm1 m39-42', 'rhythm'),
         seg(2, 43, 46, 'Chorus Rhythm1 m43-46', 'rhythm'),
         seg(2, 47, 50, 'Chorus Rhythm1 m47-50', 'rhythm'),
         seg(2, 35, 50, 'Chorus Rhythm1 全段（m35-50）', 'assemble'),
         seg(1, 50, 58, 'Solo B 复练 + 录音自检', 'record'),
     ],
-    8: [  # W8 -> M2 验收（Solo 轨全曲旋律）
+    11: [  # W11 = 原 W8 -> M2 验收（Solo 轨全曲旋律）
         seg(1, 76, 80, 'Solo C m76-80 慢速（含弱起）', 'solo'),
         seg(1, 81, 84, 'Solo C m81-84 慢速', 'solo'),
         seg(1, 85, 89, 'Solo C m85-89 慢速', 'solo'),
         seg(1, 90, 93, 'Solo C m90-93 慢速', 'solo'),
         seg(1, 76, 93, 'M2 验收：Solo C 全段 + Solo 轨旋律完整', 'record'),
     ],
-    9: [  # W9
+    12: [  # W12 = 原 W9
         seg(2, 59, 62, 'Verse B Rhythm1 m59-62', 'rhythm'),
         seg(2, 63, 66, 'Verse B Rhythm1 m63-66', 'rhythm'),
         seg(2, 67, 70, 'Verse B Rhythm1 m67-70', 'rhythm'),
         seg(2, 71, 74, 'Verse B Rhythm1 m71-74 收尾', 'rhythm'),
         seg(2, 59, 74, 'Verse B Rhythm1 全段（m59-74）', 'assemble'),
     ],
-    10: [  # W10
+    13: [  # W13 = 原 W10
         seg(3, 105, 108, 'Chorus Rhythm2 m105-108', 'rhythm'),
         seg(3, 109, 112, 'Chorus Rhythm2 m109-112', 'rhythm'),
         seg(3, 113, 116, 'Chorus Rhythm2 m113-116', 'rhythm'),
         seg(3, 117, 120, 'Chorus Rhythm2 m117-120', 'rhythm'),
         seg(3, 121, 124, 'Chorus Rhythm2 m121-124 收尾', 'rhythm'),
     ],
-    11: [  # W11 -> M3 验收（Rhythm1+Rhythm2 全曲）
+    14: [  # W14 = 原 W11 -> M3 验收（Rhythm1+Rhythm2 全曲）
         seg(3, 105, 124, 'Chorus Rhythm2 全段（m105-124）', 'assemble'),
         seg(2, 13, 50, 'Rhythm1 Verse A + Chorus 复练', 'assemble'),
         seg(2, 59, 74, 'Rhythm1 Verse B 复练', 'assemble'),
         seg(3, 105, 124, 'Rhythm2 复练 + 闷音打磨', 'rhythm'),
         seg(2, 13, 50, 'M3 验收：Rhythm1 全曲节奏不断不错', 'record'),
     ],
-    12: [  # W12 -> M4（Guitar3 clean）
+    15: [  # W15 = 原 W12 -> M4（Guitar3 clean）
         seg(4, 97, 99, 'Guitar3 clean m97-99', 'clean'),
         seg(4, 100, 102, 'Guitar3 clean m100-102', 'clean'),
         seg(4, 103, 105, 'Guitar3 clean m103-105', 'clean'),
         seg(4, 106, 108, 'Guitar3 clean m106-108', 'clean'),
         seg(4, 97, 108, 'M4 验收：Guitar3 全段（m97-108）', 'record'),
     ],
-    13: [  # W13
+    16: [  # W16 = 原 W13
         seg(1, 124, 126, 'Solo D m125-126 慢速', 'solo'),
         seg(1, 127, 129, 'Solo D m127-129 慢速', 'solo'),
         seg(1, 130, 132, 'Solo D m130-132 收尾', 'solo'),
         seg(1, 124, 132, 'Solo D 全段（m125-132）串联', 'assemble'),
         seg(1, 1, 132, 'Solo 轨全曲结构串联（分段过一遍）', 'assemble'),
     ],
-    14: [  # W14 提速
-        seg(1, 1, 12, 'Solo A 提速', 'speed'),
-        seg(1, 50, 58, 'Solo B 提速', 'speed'),
-        seg(1, 76, 93, 'Solo C 提速', 'speed'),
-        seg(2, 13, 50, 'Rhythm1 提速到目标', 'speed'),
-        seg(3, 105, 124, 'Rhythm2 提速到目标', 'speed'),
-    ],
-    15: [  # W15 合奏 + 表现力
-        seg(2, 13, 74, 'Rhythm1 全曲跟伴奏/节拍器 145bpm', 'assemble'),
-        seg(1, 1, 93, 'Solo 轨全曲跟伴奏/节拍器', 'assemble'),
+    17: [  # W17 = 原 W14 + W15 合并（提速 + 合奏）
+        seg(1, 1, 93, 'Solo 轨全曲提速 + 跟伴奏', 'speed'),
+        seg(2, 13, 74, 'Rhythm1 提速到目标 + 全曲跟伴奏', 'speed'),
+        seg(3, 105, 124, 'Rhythm2 提速到目标 + 全段跟伴奏', 'speed'),
         seg(4, 97, 108, 'Guitar3 全段跟伴奏', 'assemble'),
-        seg(3, 105, 124, 'Rhythm2 全段跟伴奏', 'assemble'),
         seg(1, 1, 132, '全曲四轨结构完整过一遍（自选主轨）', 'assemble'),
     ],
-    16: [  # W16 录制 -> M5
+    18: [  # W18 = 原 W16 录制 -> M5
         seg(1, 1, 132, '选定主轨完整录音（Solo）', 'record'),
         seg(2, 13, 74, 'Rhythm1 完整录音', 'record'),
         seg(3, 105, 124, 'Rhythm2 完整录音', 'record'),
@@ -373,22 +544,24 @@ DAYMAP = {
 
 # milestone label per week
 MILESTONE = {
-    1: ('M1', '第 5 周末：Solo A 主音（m1-12）慢速完整不断不错'),
-    2: ('M1', '第 5 周末：Solo A 主音（m1-12）慢速完整不断不错'),
-    3: ('M1', '第 5 周末：Solo A 主音（m1-12）慢速完整不断不错'),
-    4: ('M1', '第 5 周末：Solo A 主音（m1-12）慢速完整不断不错'),
-    5: ('M1', '第 5 周末：Solo A 主音（m1-12）慢速完整不断不错'),
-    6: ('M2', '第 8 周末：Solo 轨全曲旋律（m1-93 / m124-132）完整弹下'),
-    7: ('M2', '第 8 周末：Solo 轨全曲旋律完整弹下'),
-    8: ('M2', '第 8 周末：Solo 轨全曲旋律完整弹下'),
-    9: ('M3', '第 11 周末：Rhythm1+Rhythm2 全曲强力和弦节奏完整弹下'),
-    10: ('M3', '第 11 周末：Rhythm1+Rhythm2 全曲节奏完整弹下'),
-    11: ('M3', '第 11 周末：Rhythm1+Rhythm2 全曲节奏完整弹下'),
-    12: ('M4', '第 12 周末：Guitar3 Clean 分解全段（m97-108）完整弹下'),
-    13: ('M5', '第 16 周末：四轨均可完整弹 + 成品录制'),
-    14: ('M5', '第 16 周末：四轨均可完整弹 + 成品录制'),
-    15: ('M5', '第 16 周末：四轨均可完整弹 + 成品录制'),
-    16: ('M5', '第 16 周末：四轨均可完整弹 + 成品录制'),
+    1: ('P0', '第 3 周末：基本功 15 项（持琴/拨弦/按弦/强力和弦/闷音/击勾滑/泛音/延音/震音/跑动/琶音）全部达标'),
+    2: ('P0', '第 3 周末：基本功 15 项全部达标'),
+    3: ('P0', '第 3 周末：基本功 15 项全部达标'),
+    4: ('M1', '第 8 周末：Solo A 主音（m1-12）慢速完整不断不错'),
+    5: ('M1', '第 8 周末：Solo A 主音（m1-12）慢速完整不断不错'),
+    6: ('M1', '第 8 周末：Solo A 主音（m1-12）慢速完整不断不错'),
+    7: ('M1', '第 8 周末：Solo A 主音（m1-12）慢速完整不断不错'),
+    8: ('M1', '第 8 周末：Solo A 主音（m1-12）慢速完整不断不错'),
+    9: ('M2', '第 11 周末：Solo 轨全曲旋律完整弹下'),
+    10: ('M2', '第 11 周末：Solo 轨全曲旋律完整弹下'),
+    11: ('M2', '第 11 周末：Solo 轨全曲旋律完整弹下'),
+    12: ('M3', '第 14 周末：Rhythm1+Rhythm2 全曲节奏完整弹下'),
+    13: ('M3', '第 14 周末：Rhythm1+Rhythm2 全曲节奏完整弹下'),
+    14: ('M3', '第 14 周末：Rhythm1+Rhythm2 全曲节奏完整弹下'),
+    15: ('M4', '第 15 周末：Guitar3 Clean 分解全段（m97-108）完整弹下'),
+    16: ('M5', '第 18 周末：四轨均可完整弹 + 成品录制'),
+    17: ('M5', '第 18 周末：四轨均可完整弹 + 成品录制'),
+    18: ('M5', '第 18 周末：四轨均可完整弹 + 成品录制'),
 }
 
 TRACK_NAME = {1: 'Solo', 2: 'Rhythm Guitar 1', 3: 'Rhythm Guitar 2', 4: 'Guitar 3 (Clean)'}
@@ -397,6 +570,14 @@ NOTOUCH = {
     'pick': '左手按弦、强力和弦、曲目内容',
     'fret': '强力和弦、曲目内容',
     'power': '曲目内容、Solo 旋律',
+    'mute': '开放和弦、曲目旋律（只练闷音 chug）',
+    'dotted': '其他节奏型、曲目内容（只练附点 8 分）',
+    'hammer': '勾弦、曲目旋律（只练击弦）',
+    'pulloff': '曲目旋律（只练勾弦与击勾组合）',
+    'slide': '击勾、曲目旋律（只练滑音）',
+    'harmonic': '普通按弦音、曲目旋律（只练自然泛音）',
+    'letring': '闷音、曲目旋律（只练延音）',
+    'tremolo': '曲目旋律（只练快速交替拨）',
     'solo': '强力和弦节奏、闷音、提速（Phase 3）',
     'rhythm': 'Solo 旋律、Clean 分解、提速',
     'clean': 'Solo 旋律、强力和弦节奏、提速',
@@ -426,16 +607,17 @@ def week_of(dayno):
     return (dayno - 1) // 5 + 1
 
 
-PHASE_OF = {w: (1 if w <= 5 else (2 if w <= 11 else 3)) for w in range(1, 17)}
+PHASE_OF = {w: (0 if w <= 3 else 1 if w <= 8 else 2 if w <= 14 else 3) for w in range(1, 19)}
 PHASE_TITLE = {
-    1: 'Phase 1 · 基础入门 + Solo A 主音（W1-5）',
-    2: 'Phase 2 · 分轨攻克全曲（W6-11）',
-    3: 'Phase 3 · 合奏 + 提速 + 打磨成型（W12-16）',
+    0: 'Phase 0 · 基本功 15 项（W1-3）',
+    1: 'Phase 1 · 基础入门 + Solo A 主音（W4-8）',
+    2: 'Phase 2 · 分轨攻克全曲（W9-14）',
+    3: 'Phase 3 · 合奏 + 提速 + 打磨成型（W15-18）',
 }
 
 # flatten into ordered days
 DAYS = []
-for w in range(1, 17):
+for w in range(1, N_WEEKS + 1):
     for i, d in enumerate(DAYMAP[w]):
         dayno = (w - 1) * 5 + i + 1
         datestr = CAL[w - 1]['days'][i]
@@ -448,6 +630,7 @@ def render_plan(day, prev_day, next_day):
     mk = f'{mk_id} — {mk_text}'
     track = day['track']
     detail_block = ''
+    tech_block = ''
     sheet_note = ''
     if track == 0:
         tab = '(基本功日，无谱面小节)'
@@ -470,6 +653,16 @@ def render_plan(day, prev_day, next_day):
 - 把位建议：{pos}
 - 本段技巧重点：
 {focus_lines}
+
+'''
+        st = section_techs(track, day['a'], day['b'])
+        if st:
+            lines = '\n'.join(
+                f'- {label} → [去复习：{label}]({slug_link(slug)})'
+                for label, slug in st)
+            tech_block = f'''### 本段运用的技巧 / 节奏型（先回基本功复习再弹）
+
+{lines}
 
 '''
 
@@ -529,7 +722,7 @@ def render_plan(day, prev_day, next_day):
 
 {tips}
 
-{detail_block}## 6. 执行步骤
+{detail_block}{tech_block}## 6. 执行步骤
 
 ### Step 1 · 热身（5 min）
 {tech['steps'][0]}

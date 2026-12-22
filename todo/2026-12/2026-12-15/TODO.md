@@ -16,12 +16,12 @@
 
 ### ✅ 验收对齐
 
-- [ ] `app/security/redact.py`：密钥（sk- / ghp\_ / tvly- / 40 位 hex token / `key=xxx`）、手机号、邮箱脱敏，单测通过
-- [ ] `app/agent/memory.py`：`MemoryStore`（ensure / upsert 去重 / search / preferences / list_all / delete），payload `{text, type, source_run, created_at, importance}`
-- [ ] 写入策略：`remember` 节点只从**用户消息**抽取；`importance ≥ 0.6` 才写；相似度 > 0.9 更新而非新增
-- [ ] 读取策略：`recall` 节点在 plan 前检索 top3 相似记忆 + 最多 2 条常驻偏好，注入 planner 与 synthesizer
-- [ ] `GET /v1/memories`、`DELETE /v1/memories/{id}`（id 校验为 UUID）
-- [ ] 测试（Qdrant `:memory:` + 假 embedding）全绿；偏好演示成功；已 push
+- [✅] `app/security/redact.py`：密钥（sk- / ghp\_ / tvly- / 40 位 hex token / `key=xxx`）、手机号、邮箱脱敏，单测通过
+- [✅] `app/agent/memory.py`：`MemoryStore`（ensure / upsert 去重 / search / preferences / list_all / delete），payload `{text, type, source_run, created_at, importance}`
+- [✅] 写入策略：`remember` 节点只从**用户消息**抽取；`importance ≥ 0.6` 才写；相似度 > 0.9 更新而非新增
+- [✅] 读取策略：`recall` 节点在 plan 前检索 top3 相似记忆 + 最多 2 条常驻偏好，注入 planner 与 synthesizer
+- [✅] `GET /v1/memories`、`DELETE /v1/memories/{id}`（id 校验为 UUID）
+- [✅] 测试（Qdrant `:memory:` + 假 embedding）全绿；偏好演示成功；已 push
 
 ### ⏱ 时间块
 

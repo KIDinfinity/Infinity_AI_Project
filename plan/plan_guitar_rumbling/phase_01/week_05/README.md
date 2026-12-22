@@ -1,1 +1,1 @@
-# Week 05 · Verse A Rhythm1 收尾（m25-34）→ M1 验收 Solo A（Phase 1 · 2026-12-28 → 2027-01-01）
+# Week 05 · Solo A 前半（m1-6）+ Verse A 强力和弦认音（Phase 1 · 2027-01-12 → 2027-01-16）

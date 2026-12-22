@@ -2,18 +2,18 @@
 
 ## 本周目标
 
-Chorus Rhythm2（m105-124）完整
+Chorus Rhythm1（m35-50）完整 + Solo B 复练
 
 ## Day 概览
 
 | Day | 日期 | 任务 |
 | --- | --- | --- |
-| Day46 | 2027-02-01 | Chorus Rhythm2 m105-108 |
-| Day47 | 2027-02-02 | Chorus Rhythm2 m109-112 |
-| Day48 | 2027-02-03 | Chorus Rhythm2 m113-116 |
-| Day49 | 2027-02-04 | Chorus Rhythm2 m117-120 |
-| Day50 | 2027-02-05 | Chorus Rhythm2 m121-124 收尾 |
+| Day46 | 2027-02-06 | Chorus Rhythm1 m39-42 |
+| Day47 | 2027-02-07 | Chorus Rhythm1 m43-46 |
+| Day48 | 2027-02-08 | Chorus Rhythm1 m47-50 |
+| Day49 | 2027-02-09 | Chorus Rhythm1 全段（m35-50） |
+| Day50 | 2027-02-10 | Solo B 复练 + 录音自检 |
 
 ## 本周里程碑
 
-M3 — 第 11 周末：Rhythm1+Rhythm2 全曲节奏完整弹下
+M2 — 第 11 周末：Solo 轨全曲旋律完整弹下
