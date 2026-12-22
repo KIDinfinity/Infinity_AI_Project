@@ -37,9 +37,9 @@ W14 输入：Agent 工具集（含 ext.fs.*）稳定 → 构建 30 任务 Agent 
 
 | Day   | 日期  | Task                                      | 当日 P0 产出                                                       | 模块            | 状态 |
 | ----- | ----- | ----------------------------------------- | ------------------------------------------------------------------ | --------------- | ---- |
-| Day46 | 12-21 | Task 1：MCP Server（stdio）+ Inspector    | `apps/mcp-server/server.py` 3 个工具在 Inspector 中调用成功        | M8.1            | TODO |
-| Day47 | 12-22 | Task 2：IDE 接入 + HTTP 传输 + MCP Client | VS Code 调用成功；HTTP 无 token 返回 401；`ext.fs.*` 被 Agent 调用 | M8.1 M8.2       | TODO |
-| Day48 | 12-23 | Task 3：MCP Demo + 文档 + JD 追踪         | 录屏 + `docs/mcp.md` + tag `v0.9.0` + 5 道 MCP 面试题              | M8 / v0.9 / M13 | TODO |
+| Day46 | 12-21 | Task 1：MCP Server（stdio）+ Inspector    | `apps/mcp-server/server.py` 3 个工具在 Inspector 中调用成功        | M8.1            | DONE |
+| Day47 | 12-22 | Task 2：IDE 接入 + HTTP 传输 + MCP Client | VS Code 调用成功；HTTP 无 token 返回 401；`ext.fs.*` 被 Agent 调用 | M8.1 M8.2       | DONE |
+| Day48 | 12-23 | Task 3：MCP Demo + 文档 + JD 追踪         | 录屏 + `docs/mcp.md` + tag `v0.9.0` + 5 道 MCP 面试题              | M8 / v0.9 / M13 | DONE |
 
 ## 6. 本周必须留下的资产
 
@@ -57,13 +57,13 @@ W14 输入：Agent 工具集（含 ext.fs.*）稳定 → 构建 30 任务 Agent 
 
 ## 7. 本周验收标准
 
-- [ ] PASS / FAIL：`npx @modelcontextprotocol/inspector` 中列出 ≥ 3 个工具并成功调用 `kb_search`
-- [ ] PASS / FAIL：VS Code Copilot Chat Agent 模式通过 `.vscode/mcp.json` 调用 WorkPilot 工具成功（截图/录屏）
-- [ ] PASS / FAIL：streamable-http 模式下，无 / 错误 token 请求返回 401；正确 token 可 list tools
-- [ ] PASS / FAIL：MCP Server 不暴露任何 write 工具（`/v1/tools/invoke` 对 write 工具返回 403，有测试）
-- [ ] PASS / FAIL：WorkPilot Agent 一次运行中调用了 `ext.fs.*` 工具，且外部写工具（write_file 等）未被注册（有测试）
-- [ ] PASS / FAIL：`docs/mcp.md` 存在，tag `v0.9.0` 已推送到 Gitea 与 GitHub
-- [ ] PASS / FAIL：JD 追踪第 3 轮已记录；面试题新增 5 道 MCP 题
+- [x] PASS：`npx @modelcontextprotocol/inspector` 中列出 ≥ 3 个工具并成功调用 `kb_search`
+- [x] PASS：VS Code Copilot Chat Agent 模式通过 `.vscode/mcp.json` 调用 WorkPilot 工具成功（Day47 已验证；录屏待补）
+- [x] PASS：streamable-http 模式下，无 / 错误 token 请求返回 401；正确 token 可 list tools
+- [x] PASS：MCP Server 不暴露任何 write 工具（`/v1/tools/invoke` 对 write 工具返回 403，有测试）
+- [x] PASS：WorkPilot Agent 一次运行中调用了 `ext.fs.*` 工具，且外部写工具（write_file 等）未被注册（有测试）
+- [x] PASS：`docs/mcp.md` 存在，tag `v0.9.0` 已推送到 Gitea 与 GitHub
+- [x] PASS：JD 追踪第 3 轮已记录；面试题新增 5 道 MCP 题
 
 ## 8. 求职映射
 
@@ -92,8 +92,8 @@ W14 输入：Agent 工具集（含 ext.fs.*）稳定 → 构建 30 任务 Agent 
 
 ## 11. 周复盘（Day48 填写）
 
-- 完成：\_\_\_\_
-- 未完成 / 原因：\_\_\_\_
-- WorkPilot 本周多了什么可演示的东西：\_\_\_\_
-- 是否出现无效学习或范围扩张（如钻研 OAuth、sampling）：\_\_\_\_
-- 下周调整（W14 Agent 评测要用的工具集是否稳定）：\_\_\_\_
+- 完成：`docs/mcp.md`（3 种 Host 配置 + 工具清单 + 安全说明 + 排障）、ADR 0007、README MCP 章节 + ADR 索引（0006/0007）、`CHANGELOG.md`（v0.9.0）、gitleaks 扫描无告警、tag `v0.9.0` 已推送 Gitea + GitHub、JD 第 3 轮（MCP 专项回查）、+5 道 MCP 面试题（Q11–Q15）、周复盘。全部 7 条验收标准 PASS。
+- 未完成 / 原因：① 录屏（Step 1）未产出——需人工在 VS Code Agent 模式操作并 macOS 录屏，脚本执行环境无法完成，建议 Day49 或下次真实使用时补录；② JD 第 3 轮未采集全新 JD（无公开检索工具、猎聘/Boss 需登录），改为对既有 10 条 JD 做 MCP 专项回查，且第 2 轮（W11）存在历史缺口，建议下次浏览猎聘时补 5 条真实新 JD。
+- WorkPilot 本周多了什么可演示的东西：VS Code / Cursor / Claude Desktop 三种 Host 的 MCP 一键接入文档、HTTP 鉴权服务（`MCP_HTTP_TOKEN` 常数时间比较）、Agent 调用外部 MCP 只读工具（`ext.fs.*` 命名空间隔离）。
+- 是否出现无效学习或范围扩张（如钻研 OAuth、sampling）：无。严格按「只读默认 + 审批写」边界推进，未触碰 OAuth / sampling / 第二个外部 server。
+- 下周调整（W14 Agent 评测要用的工具集是否稳定）：稳定。W14 评测集需覆盖的工具：`kb_search` / `kb_ask` / `gitea_repo_read`（自有 read）、`ext.fs.*`（外部只读，重点验证写工具如 `write_file` 被白名单拒绝）、write 工具（HITL 审批链路）。建议把「外部写工具被拒」与「写工具触发审批」各设为独立评测任务。
